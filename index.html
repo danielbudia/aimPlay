@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Shooter Training v3.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+
+<!-- ══ 1. PANTALLA INICIAL ══ -->
+<div id="start-screen" class="overlay">
+    <div class="scanline-overlay"></div>
+    <div class="glass-card start-card">
+        <div class="logo-wrap">
+            <div class="logo-lines"><span></span><span></span><span></span></div>
+            <div class="title-block">
+                <h1 class="glow-text">ELITE</h1>
+                <h1 class="glow-text accent-text">SHOOTER</h1>
+            </div>
+            <div class="logo-lines mirror"><span></span><span></span><span></span></div>
+        </div>
+        <p class="subtitle">TRAINING PROTOCOL v3.0</p>
+        <input type="text" id="player-name" placeholder="INTRODUCE TU CALLSIGN..." maxlength="12" autocomplete="off" spellcheck="false">
+        <button id="btn-to-maps" class="primary-btn">
+            <span>INICIAR PROTOCOLO</span>
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div id="ranking-preview" class="ranking-inline">
+            <div class="ranking-header"><span>POS</span><span>AGENTE</span><span>PTS</span><span>DIFIC.</span></div>
+            <div class="ranking-table"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ══ 2. SELECCIÓN DE MAPA, ARMA Y DIFICULTAD ══ -->
+<div id="map-selection" class="overlay hidden">
+    <div class="glass-card wide-card">
+        <h2 class="section-title">CONFIGURAR PROTOCOLO</h2>
+        <p class="section-sub">Selecciona entorno, dificultad y armamento.</p>
+
+        <!-- Settings button --> 
+         <button id="btn-settings-ingame" class="settings-ingame-btn" title="Ajustes">⚙</button>
+
+
+        <!-- Dificultad -->
+        <div class="config-section">
+            <p class="config-label">DIFICULTAD</p>
+            <div class="diff-grid">
+                <button class="diff-btn active" data-diff="facil">
+                    <span class="diff-icon">◈</span>
+                    <span class="diff-name">FÁCIL</span>
+                    <span class="diff-desc">Dianas grandes · Lentas</span>
+                </button>
+                <button class="diff-btn" data-diff="medio">
+                    <span class="diff-icon">◉</span>
+                    <span class="diff-name">MEDIO</span>
+                    <span class="diff-desc">Normal · IA básica</span>
+                </button>
+                <button class="diff-btn" data-diff="dificil">
+                    <span class="diff-icon">◆</span>
+                    <span class="diff-name">DIFÍCIL</span>
+                    <span class="diff-desc">Pequeñas · IA agresiva</span>
+                </button>
+                <button class="diff-btn" data-diff="experto">
+                    <span class="diff-icon">★</span>
+                    <span class="diff-name">EXPERTO</span>
+                    <span class="diff-desc">IA predictiva · Sin margen</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mapas -->
+        <div class="config-section">
+            <p class="config-label">ENTORNO</p>
+            <div class="map-grid">
+                <button class="map-btn" data-map="tecnologica">
+                    <span class="map-icon">◈</span><span class="map-name">TECH</span>
+                </button>
+                <button class="map-btn" data-map="futurista">
+                    <span class="map-icon">◉</span><span class="map-name">NEO</span>
+                </button>
+                <button class="map-btn" data-map="espacio">
+                    <span class="map-icon">✦</span><span class="map-name">VOID</span>
+                </button>
+                <button class="map-btn" data-map="campo">
+                    <span class="map-icon">◭</span><span class="map-name">FIELD</span>
+                </button>
+                <button class="map-btn" data-map="retro">
+                    <span class="map-icon">▣</span><span class="map-name">RETRO</span>
+                </button>
+                <button class="map-btn backrooms-btn" data-map="backrooms">
+                    <span class="map-icon">⚠</span><span class="map-name">BACKROOMS</span>
+                    <span class="map-badge">EXPLORAR</span>
+                </button>
+
+                 <button class="map-btn sniper-btn" data-map="ciudad">
+        <div class="corner top-left"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-left"></div>
+        <div class="corner bottom-right"></div>
+        <span class="map-name">SNIPER RANGE</span>
+        <span class="map-desc">ALTA PRECISIÓN</span>
+        <div class="scanline"></div>
+    </button>
+</button>
+
+</button>
+            </div>
+        </div>
+
+        <!-- Armas -->
+        <div class="config-section">
+            <p class="config-label">ARMAMENTO</p>
+            <div id="weapon-selection">
+                <button class="weapon-btn active" data-weapon="pistola">
+                    <svg viewBox="0 0 40 24" class="w-icon"><rect x="2" y="10" width="24" height="6" rx="2" fill="currentColor"/><rect x="26" y="10" width="8" height="3" rx="1" fill="currentColor"/><rect x="10" y="16" width="8" height="5" rx="1" fill="currentColor"/><circle cx="5" cy="13" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <span>PISTOLA</span>
+                    <span class="w-desc">Semi-auto · Rápida</span>
+                </button>
+                <button class="weapon-btn" data-weapon="rifle">
+                    <svg viewBox="0 0 48 20" class="w-icon"><rect x="2" y="8" width="38" height="5" rx="2" fill="currentColor"/><rect x="40" y="8" width="6" height="3" rx="1" fill="currentColor"/><rect x="8" y="13" width="12" height="4" rx="1" fill="currentColor"/><rect x="15" y="4" width="3" height="4" rx="1" fill="currentColor"/></svg>
+                    <span>RIFLE</span>
+                    <span class="w-desc">Auto · Ráfaga</span>
+                </button>
+                <button class="weapon-btn" data-weapon="sniper">
+                    <svg viewBox="0 0 52 18" class="w-icon"><rect x="2" y="7" width="46" height="4" rx="1" fill="currentColor"/><rect x="18" y="3" width="16" height="5" rx="2" fill="currentColor"/><rect x="22" y="11" width="8" height="4" rx="1" fill="currentColor"/><line x1="26" y1="1" x2="26" y2="3" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <span>SNIPER</span>
+                    <span class="w-desc">Zoom · 1-disparo</span>
+                </button>
+                <button class="weapon-btn" data-weapon="escopeta">
+                    <svg viewBox="0 0 44 22" class="w-icon"><rect x="2" y="9" width="20" height="5" rx="1" fill="currentColor"/><rect x="22" y="7" width="18" height="8" rx="2" fill="currentColor"/><rect x="8" y="14" width="10" height="5" rx="1" fill="currentColor"/><rect x="24" y="5" width="4" height="3" rx="1" fill="currentColor"/><rect x="30" y="5" width="4" height="3" rx="1" fill="currentColor"/></svg>
+                    <span>ESCOPETA</span>
+                    <span class="w-desc">Dispersión · Área</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="config-footer">
+            <button id="btn-start-game" class="primary-btn">
+                <span>COMENZAR MISIÓN</span>
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ══ 3. PANTALLA DE CARGA ══ -->
+<div id="loading-screen" class="overlay hidden">
+    <div class="loading-content">
+        <div class="load-ring"><div></div><div></div><div></div></div>
+        <h2 id="loading-text">CARGANDO ENTORNO</h2>
+        <div class="load-bar-wrap"><div class="load-bar" id="load-bar"></div></div>
+        <p id="loading-subtext">Inicializando motores...</p>
+    </div>
+</div>
+
+<!-- ══ HUD ══ -->
+<div id="ui-container" class="hidden">
+    <div class="hud-top">
+        <div class="hud-item hud-player">
+            <span class="label">AGENTE</span>
+            <span id="current-player-display">—</span>
+        </div>
+        <div class="hud-center">
+            <div class="hud-item hud-score">
+                <span class="label">PUNTOS</span>
+                <span id="score1">0</span>
+            </div>
+        </div>
+        <div class="hud-right-group">
+            <div class="hud-item hud-ammo" id="hud-ammo-wrap">
+                <span class="label">MUNICIÓN</span>
+                <span id="ammo-display">∞</span>
+            </div>
+            <div class="hud-item hud-timer" id="hud-timer-wrap">
+                <span class="label">TIEMPO</span>
+                <span id="wind-value">30s</span>
+            </div>
+        </div>
+    </div>
+    <div id="streak-display" class="hidden"></div>
+    <!-- Backrooms minimap -->
+    <div id="minimap-container" class="hidden">
+        <canvas id="minimap" width="120" height="120"></canvas>
+        <span class="minimap-label">MAPA</span>
+    </div>
+    <!-- Weapon info bar -->
+    <div id="weapon-hud" class="hidden">
+        <span id="weapon-hud-name">PISTOLA</span>
+        <div id="weapon-heat-bar"><div id="weapon-heat-fill"></div></div>
+    </div>
+</div>
+
+<!-- ══ EFECTOS VISUALES ══ -->
+<div id="crosshair"><div class="dot"></div></div>
+<div id="hit-marker" class="hidden"><div class="vert-t"></div><div class="vert-b"></div></div>
+<div id="score-popup" class="hidden">+1</div>
+<div id="time-up-message" class="hidden flash-text">¡TIEMPO!</div>
+<div id="damage-overlay" class="hidden"></div>
+<div id="reload-indicator" class="hidden">
+    <div class="reload-ring"><div></div></div>
+    <span>RECARGANDO</span>
+</div>
+<div id="grenade-indicator" class="hidden">
+    <div class="grenade-aoe-ring"></div>
+</div>
+
+<!-- ══ PANEL DE AJUSTES (in-game) ══ -->
+<div id="settings-panel" class="overlay hidden settings-overlay">
+    <div class="glass-card settings-card">
+        <h2 class="section-title">⚙ AJUSTES</h2>
+        <div class="settings-list">
+            <div class="setting-row">
+                <label class="setting-label">SENSIBILIDAD</label>
+                <div class="setting-control">
+                    <input type="range" id="sens-slider" min="1" max="20" value="5" class="range-slider">
+                    <span id="sens-val" class="setting-val">5</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">VOLUMEN EFECTOS</label>
+                <div class="setting-control">
+                    <input type="range" id="sfx-slider" min="0" max="10" value="7" class="range-slider">
+                    <span id="sfx-val" class="setting-val">7</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">VOLUMEN MÚSICA</label>
+                <div class="setting-control">
+                    <input type="range" id="music-slider" min="0" max="10" value="5" class="range-slider">
+                    <span id="music-val" class="setting-val">5</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">FOV</label>
+                <div class="setting-control">
+                    <input type="range" id="fov-slider" min="60" max="110" value="75" class="range-slider">
+                    <span id="fov-val" class="setting-val">75°</span>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">MIRA</label>
+                <div class="setting-control crosshair-picker">
+                    <button class="ch-opt active" data-ch="default">╋</button>
+                    <button class="ch-opt" data-ch="dot">·</button>
+                    <button class="ch-opt" data-ch="circle">○</button>
+                    <button class="ch-opt" data-ch="cross">+</button>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">COLOR MIRA</label>
+                <div class="setting-control">
+                    <input type="color" id="crosshair-color" value="#00f2ff" class="color-pick">
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">CALIDAD GRÁFICOS</label>
+                <div class="setting-control">
+                    <button class="toggle-btn active" data-set="quality" data-val="alto">ALTO</button>
+                    <button class="toggle-btn" data-set="quality" data-val="medio">MEDIO</button>
+                    <button class="toggle-btn" data-set="quality" data-val="bajo">BAJO</button>
+                </div>
+            </div>
+            <div class="setting-row">
+                <label class="setting-label">PARTÍCULAS</label>
+                <div class="setting-control">
+                    <button class="toggle-btn active" data-set="particles" data-val="on">ON</button>
+                    <button class="toggle-btn" data-set="particles" data-val="off">OFF</button>
+                </div>
+            </div>
+        </div>
+        <button id="btn-close-settings" class="primary-btn" style="margin-top:20px"><span>CERRAR</span></button>
+    </div>
+</div>
+
+<!-- ══ PANTALLA FINAL ══ -->
+<div id="end-screen" class="overlay hidden">
+    <div class="glass-card results-card">
+        <div class="results-header">
+            <div>
+                <h2 class="section-title">MISIÓN COMPLETA</h2>
+                <span id="diff-badge" class="diff-badge-result">FÁCIL</span>
+            </div>
+            <div class="accuracy-display">
+                <span id="final-accuracy">0%</span>
+                <span class="acc-label">PRECISIÓN</span>
+            </div>
+        </div>
+        <div class="final-score-display">
+            <span id="rank-score-1" class="big-score">0</span>
+            <span class="final-label">PUNTOS</span>
+        </div>
+        <div class="stats-row">
+            <div class="stat-item"><span id="stat-hits">0</span><span class="stat-label">IMPACTOS</span></div>
+            <div class="stat-item"><span id="stat-best">0ms</span><span class="stat-label">MEJOR REACT.</span></div>
+            <div class="stat-item"><span id="stat-streak">0</span><span class="stat-label">MAX RACHA</span></div>
+        </div>
+        <div class="ranking-container">
+            <div class="ranking-header"><span>POS</span><span>AGENTE</span><span>PTS</span><span>DIFIC.</span></div>
+            <div class="ranking-table"></div>
+        </div>
+        <div class="end-btns">
+            <button onclick="location.reload()" class="primary-btn"><span>REINTENTAR</span></button>
+        </div>
+    </div>
+</div>
+<!-- MIRA PROFESIONAL DE SNIPER (Overlay) -->
+<div id="sniper-scope" class="sniper-scope-overlay">
+    <div class="scope-lens">
+        <div class="scope-cross-v"></div>
+        <div class="scope-cross-h"></div>
+        <div class="scope-dot"></div>
+    </div>
+</div>
+
+<!-- Mensaje de ayuda (FUERA DEL ANTERIOR) -->
+<div id="sniper-hint" class="sniper-hint">CLIC DERECHO PARA APUNTAR</div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
